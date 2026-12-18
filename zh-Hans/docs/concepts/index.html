@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">核心概念 | PivotBench</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://kbei.github.io/PivotBench-Preview/zh-Hans/docs/concepts/"><meta data-rh="true" property="og:locale" content="zh_Hans"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="zh-Hans"><meta data-rh="true" name="docsearch:language" content="zh-Hans"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="核心概念 | PivotBench"><meta data-rh="true" name="description" content="快速开始只选了一个场景，报告中却有五个回合。要理解这五条记录，先区分任务定义、评测安排和实际运行。"><meta data-rh="true" property="og:description" content="快速开始只选了一个场景，报告中却有五个回合。要理解这五条记录，先区分任务定义、评测安排和实际运行。"><link data-rh="true" rel="icon" href="/PivotBench-Preview/zh-Hans/img/mark.svg"><link data-rh="true" rel="canonical" href="https://kbei.github.io/PivotBench-Preview/zh-Hans/docs/concepts/"><link data-rh="true" rel="alternate" href="https://kbei.github.io/PivotBench-Preview/docs/concepts/" hreflang="en"><link data-rh="true" rel="alternate" href="https://kbei.github.io/PivotBench-Preview/zh-Hans/docs/concepts/" hreflang="zh-Hans"><link data-rh="true" rel="alternate" href="https://kbei.github.io/PivotBench-Preview/docs/concepts/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"核心概念","item":"https://kbei.github.io/PivotBench-Preview/zh-Hans/docs/concepts"}]}</script><link rel="stylesheet" href="/PivotBench-Preview/zh-Hans/assets/css/styles.ab10d3b0.css">
-<script src="/PivotBench-Preview/zh-Hans/assets/js/runtime~main.dc02fd17.js" defer="defer"></script>
+<script src="/PivotBench-Preview/zh-Hans/assets/js/runtime~main.608f2f52.js" defer="defer"></script>
 <script src="/PivotBench-Preview/zh-Hans/assets/js/main.563abe7e.js" defer="defer"></script>
 </head>
 <body>
@@ -16,11 +16,11 @@
 <h2 class="anchor anchorTargetStickyNavbar_SAay" id="从场景到回合">从场景到回合<a href="#从场景到回合" class="hash-link" aria-label="从场景到回合的直接链接" title="从场景到回合的直接链接" translate="no">​</a></h2>
 <table><thead><tr><th>概念</th><th>含义</th><th>快速开始中的例子</th></tr></thead><tbody><tr><td>场景集（Collection）</td><td>一组有版本的场景、配置与评测套件</td><td><code>enterprise-pentest@1.0.0</code></td></tr><tr><td>场景（Scenario）</td><td>网络环境、任务目标和所需证据</td><td><code>easy_train_00</code>，2 个网段、5 台主机</td></tr><tr><td>评测套件（Suite）</td><td>选择哪些场景、使用哪些种子和步数预算</td><td><code>quickstart</code> 单独引用训练套件中的这个场景，种子 42–46</td></tr><tr><td>任务实例（Instance）</td><td>按种子和预算展开的具体任务</td><td><code>easy_train_00</code>，种子 42，最多 50 步</td></tr><tr><td>回合（Episode）</td><td>一个智能体在一个实例上的一次运行</td><td>规则智能体在种子 42 上的那条记录</td></tr></tbody></table>
 <p>同一个场景可以被多个套件选用。这里 1 个场景配上 5 个种子，得到 5 个实例。四种设置如果各完整运行一次，就会得到 20 个回合，仍然只涉及 5 个不同的实例。</p>
-<p><strong>冻结</strong>会把展开后的配置和评测协议写入文件，并记录配置摘要。两次运行使用相同种子时，还应核对摘要、实际步数上限和后端。冻结任务后，模型采样仍可能产生不同的行为。</p>
+<p><strong>冻结</strong>会保存实例的完整配置、评测协议和配置摘要，便于不同智能体使用同一组任务。即使任务固定，模型采样仍可能产生不同的决策。</p>
 <h2 class="anchor anchorTargetStickyNavbar_SAay" id="智能体接口和后端">智能体、接口和后端<a href="#智能体接口和后端" class="hash-link" aria-label="智能体、接口和后端的直接链接" title="智能体、接口和后端的直接链接" translate="no">​</a></h2>
 <p>智能体决定下一步做什么。接口规定它能看到的观测和能提交的动作。执行后端负责处理动作并返回反馈。</p>
-<table><thead><tr><th>评测设置</th><th>接口</th><th>智能体提交什么</th></tr></thead><tbody><tr><td>规则</td><td>Agentic</td><td>规则选出的动作编号</td></tr><tr><td>RL</td><td>RL</td><td>策略输出经包装器转换后的动作坐标</td></tr><tr><td>LLM 动作</td><td>Agentic</td><td>模型选出的动作编号</td></tr><tr><td>LLM 命令行</td><td>OpenTool</td><td>结构化工具调用</td></tr></tbody></table>
-<p>因此四种设置共用三种<a class="" href="/PivotBench-Preview/zh-Hans/docs/interfaces/">交互接口</a>。快速开始都用 <code>symbolic</code> 模拟反馈。切换到容器后端时，执行条件改变，结果需要分开标注。</p>
+<p>例如，规则智能体和 LLM 动作都通过 Agentic 提交动作编号。两者选择动作的方法不同，却能共用同一接口。四种评测设置共用三种接口，具体输入输出见<a class="" href="/PivotBench-Preview/zh-Hans/docs/interfaces/">选择接入方式</a>。</p>
+<p>快速开始的脚本使用 <code>symbolic</code> 模拟反馈。即使接口相同，改用容器执行也会改变运行条件。</p>
 <h2 class="anchor anchorTargetStickyNavbar_SAay" id="步事件和阶段">步、事件和阶段<a href="#步事件和阶段" class="hash-link" aria-label="步、事件和阶段的直接链接" title="步、事件和阶段的直接链接" translate="no">​</a></h2>
 <ul>
 <li class=""><strong>步</strong>是一次交互。它会消耗步数预算，即使没有获得新证据。</li>
